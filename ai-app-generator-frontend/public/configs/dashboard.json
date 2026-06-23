@@ -1,0 +1,51 @@
+{
+  "appName": "Ops Dashboard",
+  "description": "Generated entirely from this JSON file — stat cards, a chart, and a table.",
+  "root": {
+    "id": "root",
+    "type": "layout.stack",
+    "props": { "gap": "lg" },
+    "children": [
+      {
+        "id": "heading",
+        "type": "text.heading",
+        "props": { "text": "Operations overview", "level": 1 }
+      },
+      {
+        "id": "intro",
+        "type": "text.body",
+        "props": { "text": "Metrics and recent orders, both resolved from dataSource keys at render time." }
+      },
+      {
+        "id": "dash",
+        "type": "dashboard",
+        "props": { "title": "This week" },
+        "children": [
+          { "id": "stat-users", "type": "card.stat", "props": { "label": "Active users", "dataSource": "metrics.activeUsers", "format": "number" } },
+          { "id": "stat-mrr", "type": "card.stat", "props": { "label": "MRR", "dataSource": "metrics.mrr", "format": "currency" } },
+          { "id": "stat-churn", "type": "card.stat", "props": { "label": "Churn rate", "dataSource": "metrics.churnRate", "format": "percent" } },
+          { "id": "chart-revenue", "type": "chart.bar", "props": { "title": "Revenue by month", "dataSource": "revenue.monthly", "xKey": "month", "yKey": "revenue" } }
+        ]
+      },
+      {
+        "id": "orders-heading",
+        "type": "text.heading",
+        "props": { "text": "Recent orders", "level": 2 }
+      },
+      {
+        "id": "orders-table",
+        "type": "table",
+        "props": {
+          "dataSource": "orders",
+          "pageSize": 4,
+          "columns": [
+            { "key": "id", "label": "Order" },
+            { "key": "customer", "label": "Customer" },
+            { "key": "amount", "label": "Amount", "type": "number" },
+            { "key": "status", "label": "Status", "type": "badge" }
+          ]
+        }
+      }
+    ]
+  }
+}

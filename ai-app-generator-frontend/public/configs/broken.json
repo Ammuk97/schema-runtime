@@ -1,0 +1,119 @@
+{
+  "appName": "Broken config demo",
+  "description": "Every node in this file has something wrong with it. Nothing here should crash the page — open the Diagnostics panel to see how each issue was handled.",
+  "root": {
+    "id": "root",
+    "type": "layout.stack",
+    "props": { "gap": "lg" },
+    "children": [
+      {
+        "id": "heading",
+        "type": "text.heading",
+        "props": { "text": "This entire page is intentionally malformed JSON" }
+      },
+
+      "this string is not a node object and will be skipped",
+
+      {
+        "id": "no-type-node",
+        "props": { "text": "I forgot to set a type" }
+      },
+
+      {
+        "id": "unknown-component",
+        "type": "widget.carousel",
+        "props": { "slides": 5 }
+      },
+
+      {
+        "id": "weird-grid",
+        "type": "layout.grid",
+        "props": { "columns": "five", "gap": "md" },
+        "children": [
+          { "id": "g1", "type": "text.body", "props": { "text": "Grid asked for columns: \"five\" (a string) — clamped to a safe default." } },
+          { "id": "g2", "type": "text.body", "props": { "text": "Invalid enum-like values get coerced, not thrown." } }
+        ]
+      },
+
+      {
+        "id": "props-not-object",
+        "type": "text.body",
+        "props": "this should be an object but is a string"
+      },
+
+      {
+        "id": "form-with-issues",
+        "type": "form",
+        "props": {},
+        "children": [
+          { "id": "f-noname", "type": "field.text", "props": { "required": true } },
+          {
+            "id": "f-bad-select",
+            "type": "field.select",
+            "props": {
+              "name": "tier",
+              "label": "Plan tier",
+              "options": ["Starter", { "label": "Pro", "value": "pro" }, 42, { "value": "enterprise" }]
+            }
+          },
+          {
+            "id": "f-empty-select",
+            "type": "field.select",
+            "props": { "name": "region", "label": "Region (no options provided)" }
+          }
+        ]
+      },
+
+      {
+        "id": "table-bad-source",
+        "type": "table",
+        "props": {
+          "dataSource": "orders_v2_that_does_not_exist",
+          "columns": [
+            { "key": "id", "label": "ID" },
+            { "key": "amount", "label": "Amount" }
+          ]
+        }
+      },
+
+      {
+        "id": "table-mismatched-columns",
+        "type": "table",
+        "props": {
+          "dataSource": "users",
+          "columns": [
+            { "key": "name", "label": "Name" },
+            { "key": "subscriptionPlan", "label": "Plan (field doesn't exist on this row)" },
+            "this column definition is just a string and will be dropped"
+          ]
+        }
+      },
+
+      {
+        "id": "stat-bad-source",
+        "type": "card.stat",
+        "props": { "label": "Made up metric", "dataSource": "metrics.doesNotExist" }
+      },
+
+      {
+        "id": "chart-missing-keys",
+        "type": "chart.bar",
+        "props": { "title": "Chart missing xKey/yKey", "dataSource": "signups.weekly" }
+      },
+
+      {
+        "id": "tabs-with-bad-children",
+        "type": "layout.tabs",
+        "props": { "tabs": ["Overview"] },
+        "children": "children should be an array, not a string"
+      },
+
+      {
+        "id": "heading-no-children-allowed",
+        "type": "text.heading",
+        "props": { "text": "Headings ignore children if any are passed" },
+        "children": [{ "id": "ignored-child", "type": "text.body", "props": { "text": "you'll never see me" } }]
+      }
+    ]
+  }
+}

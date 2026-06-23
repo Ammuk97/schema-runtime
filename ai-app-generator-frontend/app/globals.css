@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@layer base {
+  html { color-scheme: dark; scroll-behavior: smooth; }
+  body { @apply bg-surface-0 text-text-primary antialiased; }
+  ::selection { background: rgba(240,165,0,0.25); }
+  :focus-visible { outline: 2px solid #F0A500; outline-offset: 2px; border-radius: 4px; }
+  * { box-sizing: border-box; }
+}
+
+@layer components {
+  /* Dot-grid bg — finer, more refined than the previous line grid */
+  .dot-grid {
+    background-image: radial-gradient(circle, #1E2535 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  /* Glass panel — frosted depth effect */
+  .glass-panel {
+    @apply bg-surface-1 border border-border;
+    box-shadow: 0 1px 0 rgba(255,255,255,0.04) inset, 0 4px 24px rgba(0,0,0,0.5);
+  }
+
+  /* Card with subtle top-light */
+  .data-card {
+    @apply bg-surface-2 border border-border rounded-md;
+    box-shadow: 0 1px 0 rgba(255,255,255,0.05) inset;
+  }
+
+  /* IDE-style editor textarea */
+  .code-editor {
+    @apply w-full bg-surface-0 font-mono text-xs text-text-primary border-0 outline-none resize-none leading-relaxed;
+    tab-size: 2;
+    caret-color: #F0A500;
+  }
+
+  /* Pill badge */
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider;
+  }
+  .badge-amber { @apply badge bg-amber-muted text-amber border border-amber-dim; }
+  .badge-teal  { @apply badge bg-teal-muted text-teal border border-teal-dim; }
+  .badge-coral { @apply badge bg-coral-muted text-coral border border-coral-dim; }
+  .badge-violet{ @apply badge bg-violet-muted text-violet border border-violet-dim; }
+  .badge-muted { @apply badge bg-surface-3 text-text-secondary border border-border; }
+
+  /* Vertical accent bar */
+  .accent-bar {
+    @apply absolute left-0 top-0 bottom-0 w-0.5 rounded-full;
+  }
+
+  /* Animated shimmer for loading */
+  .loading-shimmer {
+    background: linear-gradient(90deg, #131920 25%, #1A2130 50%, #131920 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  /* Tab button */
+  .tab-btn {
+    @apply relative flex items-center gap-2 px-4 py-2.5 text-xs font-mono text-text-secondary transition-all duration-150 border-b-2 border-transparent;
+  }
+  .tab-btn:hover { @apply text-text-primary; }
+  .tab-btn.active { @apply text-text-primary border-amber; }
+  .tab-btn.active::before {
+    content: '';
+    @apply absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-amber to-transparent opacity-50;
+  }
+
+  /* Status dot */
+  .status-dot {
+    @apply w-1.5 h-1.5 rounded-full;
+  }
+}
+
+@layer utilities {
+  .text-gradient-amber {
+    background: linear-gradient(135deg, #FFB800, #F0A500);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .border-gradient-amber {
+    border-image: linear-gradient(135deg, #F0A500, transparent) 1;
+  }
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #1E2535 transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar { width: 4px; height: 4px; }
+  .scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+  .scrollbar-thin::-webkit-scrollbar-thumb { background: #1E2535; border-radius: 2px; }
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover { background: #2D3A50; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

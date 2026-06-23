@@ -1,0 +1,50 @@
+{
+  "appName": "Team onboarding",
+  "description": "A form generated from config — every input, label, and validation rule below is data, not code.",
+  "root": {
+    "id": "root",
+    "type": "layout.stack",
+    "props": { "gap": "lg" },
+    "children": [
+      {
+        "id": "heading",
+        "type": "text.heading",
+        "props": { "text": "Invite a teammate", "level": 1 }
+      },
+      {
+        "id": "form",
+        "type": "form",
+        "props": { "title": "New team member", "submitLabel": "Send invite" },
+        "children": [
+          {
+            "id": "name-row",
+            "type": "layout.grid",
+            "props": { "columns": 2, "gap": "md" },
+            "children": [
+              { "id": "f-first", "type": "field.text", "props": { "name": "firstName", "label": "First name", "required": true, "placeholder": "Asha" } },
+              { "id": "f-last", "type": "field.text", "props": { "name": "lastName", "label": "Last name", "required": true, "placeholder": "Patel" } }
+            ]
+          },
+          { "id": "f-email", "type": "field.text", "props": { "name": "email", "label": "Work email", "required": true, "placeholder": "asha@company.com" } },
+          {
+            "id": "f-role",
+            "type": "field.select",
+            "props": {
+              "name": "role",
+              "label": "Role",
+              "required": true,
+              "options": [
+                { "label": "Admin", "value": "admin" },
+                { "label": "Editor", "value": "editor" },
+                { "label": "Viewer", "value": "viewer" }
+              ]
+            }
+          },
+          { "id": "f-start", "type": "field.date", "props": { "name": "startDate", "label": "Start date", "required": false } },
+          { "id": "f-notes", "type": "field.textarea", "props": { "name": "notes", "label": "Notes", "placeholder": "Anything the team should know", "helpText": "Optional, visible to admins only." } },
+          { "id": "f-notify", "type": "field.checkbox", "props": { "name": "notify", "label": "Send a welcome email immediately" } }
+        ]
+      }
+    ]
+  }
+}
